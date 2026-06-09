@@ -1,0 +1,918 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Neha Gogle | Portfolio</title>
+    <script>
+      (function() {
+        const saved = localStorage.getItem("portfolio-theme");
+        const theme = saved === "light" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", theme);
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <button
+      type="button"
+      id="theme-toggle"
+      class="theme-toggle"
+      aria-label="Toggle dark/light theme"
+    >
+      <svg class="theme-icon sun" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="4" fill="currentColor" />
+        <path
+          d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          fill="none"
+        />
+      </svg>
+      <svg class="theme-icon moon" viewBox="0 0 24 24" aria-hidden="true">
+        <path
+          d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"
+          fill="currentColor"
+        />
+      </svg>
+    </button>
+    <div class="stars" id="stars-container"></div>
+    <div class="main-container">
+      <!-- Vertical Timeline Navigation -->
+      <button class="timeline-toggle" onclick="toggleTimeline()">
+        Show Navigation
+      </button>
+      <div class="timeline" id="timelineSection">
+        <ul>
+          <li data-target="p1-front">Welcome</li>
+          <li data-target="p1-back">About Me</li>
+          <li data-target="p2-back">Projects</li>
+          <li data-target="p3-back">Skills</li>
+          <li data-target="p4-back">Internships</li>
+          <li data-target="p5-back">Education</li>
+          <li data-target="p6-back">Certifications</li>
+          <li data-target="p7-back">Achievements</li>
+          <li data-target="p8-back">Contact</li>
+        </ul>
+      </div>
+      <div class="whole">
+        <!-- Book -->
+        <div id="book" class="book">
+          <!-- Paper 1 -->
+          <div id="p1" class="paper">
+            <div class="front front-cover">
+              <div id="f1" class="front-content hero-cover">
+                <p class="hero-greeting" id="typewriter-welcome"></p>
+                <h1 class="hero-name">
+                  <span id="typewriter-name"></span
+                  ><span class="hero-dot">.</span>
+                </h1>
+                <p class="hero-role">
+                  <span id="typewriter-role"></span
+                  ><span class="hero-cursor">|</span>
+                </p>
+                <p class="hero-tagline">
+                  I build
+                  <span class="hero-highlight">next-generation</span> digital
+                  experiences.
+                </p>
+                <p class="hero-bio">
+                  I'm a Full-Stack Developer based in India, specializing in
+                  building exceptional digital experiences that combine design
+                  and performance.
+                </p>
+                <div class="hero-actions">
+                  <button class="hero-cta" id="view-work-btn">
+                    View My Work <span>→</span>
+                  </button>
+                  <div class="hero-socials">
+                    <a
+                      href="https://www.linkedin.com/in/neha-gogle-924491196/"
+                      target="_blank"
+                      aria-label="LinkedIn"
+                    >
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path
+                          fill="currentColor"
+                          d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 4.127 0 2.062 2.062 0 0 1-2.064 2.065zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
+                        />
+                      </svg>
+                    </a>
+                    <a
+                      href="https://github.com/NehaGogle"
+                      target="_blank"
+                      aria-label="GitHub"
+                    >
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path
+                          fill="currentColor"
+                          d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.404 1.02.005 2.047.138 3 .404 2.28-1.552 3.285-1.23 3.285-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.61-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12.001z"
+                        />
+                      </svg>
+                    </a>
+                    <a href="mailto:nehagogle631@gmail.com" aria-label="Email">
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path
+                          fill="currentColor"
+                          d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"
+                        />
+                      </svg>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="back front-cover">
+              <!-- Back 1 -->
+              <div id="b1" class="back-content about dark-page">
+                <h2 class="about-head">About Me</h2>
+                <p class="about-para">A quick intro about who I am</p>
+                <img src="Work_7.jpg" width="200px" height="200px" alt="" />
+              </div>
+            </div>
+          </div>
+          <!-- Paper 2 -->
+          <div id="p2" class="paper">
+            <div class="front">
+              <!-- Front 2 -->
+              <div id="f2" class="front-content about-content dark-page">
+                <h3 class="aca-head">Hi, I’m Neha Gogle 👋</h3>
+                <p class="aca-para">
+                  I’m a dedicated Full-Stack Developer with hands-on experience
+                  in Java, React, Node.js, MySQL, and web technologies.
+                  <br /><br />
+                  I love turning ideas into reality through elegant code, and
+                  have built real-world projects like Hospital & Hotel
+                  Management Systems. <br /><br />
+                  I'm a fast learner, problem solver, and tech enthusiast with a
+                  strong passion for creating clean and user-friendly
+                  applications.
+                </p>
+              </div>
+            </div>
+            <div class="back">
+              <div id="b2" class="back-content project dark-page">
+                <h2 class="project-head">Projects</h2>
+                <p class="project-para">Real-world solutions I’ve built</p>
+              </div>
+            </div>
+          </div>
+          <!-- Paper 3 -->
+          <div id="p3" class="paper">
+            <div class="front">
+              <div
+                id="f3"
+                class="front-content project-content slider-page dark-page"
+              >
+                <h3 class="section-title">Highlighted Projects</h3>
+                <div class="card-slider" data-slider="projects">
+                  <div class="card-slider-viewport">
+                    <div class="card-slider-track">
+                      <article class="portfolio-card">
+                        <div class="card-header">
+                          <div class="card-icon" aria-hidden="true"><i class="fa-solid fa-folder"></i></div>
+                          <a
+                            href="https://github.com/NehaGogle"
+                            target="_blank"
+                            class="card-link-btn"
+                            >Live <i class="fa-solid fa-up-right-from-square" style="font-size: 0.65rem; margin-left: 2px;"></i></a
+                          >
+                        </div>
+                        <h4 class="card-title">Hospital Management System</h4>
+                        <p class="card-desc">
+                          Full-stack healthcare workflow app with patient
+                          records, appointments, admin modules, and database
+                          operations handled through Java and MySQL.
+                        </p>
+                        <div class="card-tags">
+                          <span>Java</span><span>MySQL</span><span>JSP</span
+                          ><span>Servlet</span>
+                        </div>
+                      </article>
+                      <article class="portfolio-card">
+                        <div class="card-header">
+                          <div class="card-icon" aria-hidden="true"><i class="fa-solid fa-folder"></i></div>
+                          <a
+                            href="https://github.com/NehaGogle"
+                            target="_blank"
+                            class="card-link-btn"
+                            >Live <i class="fa-solid fa-up-right-from-square" style="font-size: 0.65rem; margin-left: 2px;"></i></a
+                          >
+                        </div>
+                        <h4 class="card-title">Hotel Management System</h4>
+                        <p class="card-desc">
+                          Booking and billing platform for room availability,
+                          guest records, and daily hotel operations with a
+                          practical Java-based backend.
+                        </p>
+                        <div class="card-tags">
+                          <span>Java</span><span>JDBC</span><span>HTML/CSS</span
+                          ><span>SQL</span>
+                        </div>
+                      </article>
+                      <article class="portfolio-card">
+                        <div class="card-header">
+                          <div class="card-icon" aria-hidden="true"><i class="fa-solid fa-folder"></i></div>
+                          <a
+                            href="https://github.com/NehaGogle"
+                            target="_blank"
+                            class="card-link-btn"
+                            >Live <i class="fa-solid fa-up-right-from-square" style="font-size: 0.65rem; margin-left: 2px;"></i></a
+                          >
+                        </div>
+                        <h4 class="card-title">Online Service Portal</h4>
+                        <p class="card-desc">
+                          Service-request portal where users can submit home
+                          service needs, track updates, and interact through a
+                          clean PHP and JavaScript workflow.
+                        </p>
+                        <div class="card-tags">
+                          <span>PHP</span><span>JavaScript</span
+                          ><span>MySQL</span>
+                        </div>
+                      </article>
+                      <article class="portfolio-card">
+                        <div class="card-header">
+                          <div class="card-icon" aria-hidden="true"><i class="fa-solid fa-folder"></i></div>
+                          <a
+                            href="https://github.com/NehaGogle"
+                            target="_blank"
+                            class="card-link-btn"
+                            >Live <i class="fa-solid fa-up-right-from-square" style="font-size: 0.65rem; margin-left: 2px;"></i></a
+                          >
+                        </div>
+                        <h4 class="card-title">School Automation System</h4>
+                        <p class="card-desc">
+                          Admin-focused school system for student records,
+                          attendance, result handling, and routine academic
+                          management tasks.
+                        </p>
+                        <div class="card-tags">
+                          <span>Java</span><span>SQL</span><span>JSP</span
+                          ><span>Ajax</span>
+                        </div>
+                      </article>
+                      <!-- UPDATE: Insert this Card inside your existing Project Slider Track -->
+                      <article class="portfolio-card premium-card">
+                        <div class="card-header">
+                          <div class="card-icon" aria-hidden="true"><i class="fa-solid fa-bolt"></i></div>
+                          <!-- Live link placeholder mapping to your repository -->
+                          <a
+                            href="https://github.com/NehaGogle"
+                            target="_blank"
+                            class="card-link-btn"
+                            >Live <i class="fa-solid fa-up-right-from-square" style="font-size: 0.65rem; margin-left: 2px;"></i></a
+                          >
+                        </div>
+                        <h4 class="card-title">SenRoq Trading Automation</h4>
+                        <p class="card-desc">
+                          Automation-focused trading engine with strategy
+                          workflows, database pipelines, and analytical hooks
+                          for structured market research.
+                        </p>
+                        <div class="card-tags">
+                          <span>Python</span><span>PostgreSQL</span
+                          ><span>Pine Script</span><span>Automation</span>
+                        </div>
+                      </article>
+                    </div>
+                  </div>
+                  <div class="card-slider-controls">
+                    <button
+                      type="button"
+                      class="card-slider-btn prev"
+                      aria-label="Previous project"
+                    >
+                      <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+                    <div class="card-slider-dots"></div>
+                    <button
+                      type="button"
+                      class="card-slider-btn next"
+                      aria-label="Next project"
+                    >
+                      <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="back">
+              <div id="b3" class="back-content skill dark-page">
+                <h2 class="skill-head">Skills & Tools</h2>
+                <p class="skill-para">
+                  Technologies I’m confident working with
+                </p>
+              </div>
+            </div>
+          </div>
+          <div id="p4" class="paper">
+            <div class="front">
+              <div
+                id="f4"
+                class="front-content skill-content slider-page dark-page"
+              >
+                <h3 class="section-title">Tech Stack</h3>
+                <div class="skills-icon-grid">
+                  <div class="skill-icon-item" title="HTML5">
+                    <img
+                      src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg"
+                      alt="HTML5"
+                    /><span>HTML5</span>
+                  </div>
+                  <div class="skill-icon-item" title="CSS3">
+                    <img
+                      src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg"
+                      alt="CSS3"
+                    /><span>CSS3</span>
+                  </div>
+                  <div class="skill-icon-item" title="JavaScript">
+                    <img
+                      src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg"
+                      alt="JavaScript"
+                    /><span>JavaScript</span>
+                  </div>
+                  <div class="skill-icon-item" title="React">
+                    <img
+                      src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg"
+                      alt="React"
+                    /><span>React</span>
+                  </div>
+                  <div class="skill-icon-item" title="jQuery">
+                    <img
+                      src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jquery/jquery-original.svg"
+                      alt="jQuery"
+                    /><span>jQuery</span>
+                  </div>
+                  <div class="skill-icon-item" title="Java">
+                    <img
+                      src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg"
+                      alt="Java"
+                    /><span>Java</span>
+                  </div>
+                  <div class="skill-icon-item" title="Node.js">
+                    <img
+                      src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg"
+                      alt="Node.js"
+                    /><span>Node.js</span>
+                  </div>
+                  <div class="skill-icon-item" title="MySQL">
+                    <img
+                      src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg"
+                      alt="MySQL"
+                    /><span>MySQL</span>
+                  </div>
+                  <div class="skill-icon-item" title="MongoDB">
+                    <img
+                      src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg"
+                      alt="MongoDB"
+                    /><span>MongoDB</span>
+                  </div>
+                  <div class="skill-icon-item" title="VS Code">
+                    <img
+                      src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg"
+                      alt="VS Code"
+                    /><span>VS Code</span>
+                  </div>
+                  <div class="skill-icon-item" title="Git">
+                    <img
+                      src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg"
+                      alt="Git"
+                    /><span>Git</span>
+                  </div>
+                  <div class="skill-icon-item" title="Tomcat">
+                    <img
+                      src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tomcat/tomcat-original.svg"
+                      alt="Tomcat"
+                    /><span>Tomcat</span>
+                  </div>
+                  <!-- UPDATE: Add these to your existing Skills Grid/Container if missing -->
+                  <div class="skill-icon-item" title="Next.js">
+                    <img
+                      src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg"
+                      alt="Next.js"
+                      style="filter: invert(1)"
+                    />
+                    <span>Next.js</span>
+                  </div>
+                  <div class="skill-icon-item" title="Svelte.js">
+                    <img
+                      src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/svelte/svelte-original.svg"
+                      alt="Svelte"
+                    />
+                    <span>Svelte.js</span>
+                  </div>
+                  <div class="skill-icon-item" title="PostgreSQL">
+                    <img
+                      src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg"
+                      alt="PostgreSQL"
+                    />
+                    <span>PostgreSQL</span>
+                  </div>
+                  <div class="skill-icon-item" title="Pine Script">
+                    <div
+                      class="custom-script-icon"
+                      style="
+                        font-size: -1.6rem;
+                        font-weight: 700;
+                        color: var(--accent);
+                        height: 28px;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                      "
+                    >
+                      f𝓍
+                    </div>
+                    <span>Pine Script</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="back">
+              <div id="b4" class="back-content internship dark-page">
+                <h2 class="internship-head">Internships</h2>
+                <p class="internship-para">Where I put my skills into action</p>
+              </div>
+            </div>
+          </div>
+          <div id="p5" class="paper">
+            <div class="front">
+              <div
+                id="f5"
+                class="front-content internship-content slider-page dark-page"
+              >
+                <h3 class="section-title">Internship Experience</h3>
+                <div class="card-slider" data-slider="internships">
+                  <div class="card-slider-viewport">
+                    <div class="card-slider-track">
+                      <article class="portfolio-card">
+                        <div class="card-header">
+                          <div class="card-icon" aria-hidden="true"><i class="fa-solid fa-briefcase"></i></div>
+                          <span class="card-link" aria-hidden="true"><i class="fa-solid fa-up-right-from-square"></i></span>
+                        </div>
+                        <h4 class="card-title">SDITS Khandwa</h4>
+                        <p class="card-desc">
+                          Short professional training focused on documentation,
+                          spreadsheet handling, presentations, and office
+                          productivity discipline.
+                        </p>
+                        <div class="card-tags">
+                          <span>MS Office</span><span>15 Days</span>
+                        </div>
+                      </article>
+                      <article class="portfolio-card">
+                        <div class="card-header">
+                          <div class="card-icon" aria-hidden="true"><i class="fa-solid fa-briefcase"></i></div>
+                          <span class="card-link" aria-hidden="true"><i class="fa-solid fa-up-right-from-square"></i></span>
+                        </div>
+                        <h4 class="card-title">Core Java Internship</h4>
+                        <p class="card-desc">
+                          Two-month Core Java program at Madss Software focused
+                          on OOP, collections, JDBC basics, and disciplined
+                          backend coding practice.
+                        </p>
+                        <div class="card-tags">
+                          <span>Madss Software</span><span>Java</span
+                          ><span>2 Months</span>
+                        </div>
+                      </article>
+                      <article class="portfolio-card">
+                        <div class="card-header">
+                          <div class="card-icon" aria-hidden="true"><i class="fa-solid fa-briefcase"></i></div>
+                          <span class="card-link" aria-hidden="true"><i class="fa-solid fa-up-right-from-square"></i></span>
+                        </div>
+                        <h4 class="card-title">Web Development Internship</h4>
+                        <p class="card-desc">
+                          Long-form web development internship covering
+                          Advanced Java, JSP, Servlets, MVC structure, and
+                          practical live project implementation.
+                        </p>
+                        <div class="card-tags">
+                          <span>Advanced Java</span><span>JSP</span
+                          ><span>1.5 Years</span>
+                        </div>
+                      </article>
+                      <article class="portfolio-card">
+                        <div class="card-header">
+                          <div class="card-icon" aria-hidden="true"><i class="fa-solid fa-briefcase"></i></div>
+                          <span class="card-link" aria-hidden="true"><i class="fa-solid fa-up-right-from-square"></i></span>
+                        </div>
+                        <h4 class="card-title">Live Project Exposure</h4>
+                        <p class="card-desc">
+                          Worked on real-time modules using Java, MySQL, JSP,
+                          and MVC while learning project flow, debugging, and
+                          delivery expectations.
+                        </p>
+                        <div class="card-tags">
+                          <span>MySQL</span><span>MVC</span
+                          ><span>Real-time</span>
+                        </div>
+                      </article>
+                    </div>
+                  </div>
+                  <div class="card-slider-controls">
+                    <button
+                      type="button"
+                      class="card-slider-btn prev"
+                      aria-label="Previous internship"
+                    >
+                      <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+                    <div class="card-slider-dots"></div>
+                    <button
+                      type="button"
+                      class="card-slider-btn next"
+                      aria-label="Next internship"
+                    >
+                      <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="back">
+              <div id="b5" class="back-content education dark-page">
+                <h2 class="education-head">Education</h2>
+                <p class="education-para">My Academic Journey</p>
+              </div>
+            </div>
+          </div>
+          <div id="p6" class="paper">
+            <div class="front">
+              <div
+                id="f6"
+                class="front-content education-content slider-page dark-page"
+              >
+                <h3 class="section-title">Academic Background</h3>
+                <div class="card-slider" data-slider="education">
+                  <div class="card-slider-viewport">
+                    <div class="card-slider-track">
+                      <article class="portfolio-card">
+                        <div class="card-header">
+                          <div class="card-icon" aria-hidden="true"><i class="fa-solid fa-graduation-cap"></i></div>
+                          <span class="card-link" aria-hidden="true"><i class="fa-solid fa-up-right-from-square"></i></span>
+                        </div>
+                        <h4 class="card-title">B.Tech CSE</h4>
+                        <p class="card-desc">
+                          Computer Science & Engineering graduate from RGPV with
+                          strong fundamentals in programming, databases, web
+                          systems, and software project work.
+                        </p>
+                        <div class="card-tags">
+                          <span>CGPA 8.37</span><span>RGPV</span
+                          ><span>2024</span>
+                        </div>
+                      </article>
+                      <article class="portfolio-card">
+                        <div class="card-header">
+                          <div class="card-icon" aria-hidden="true"><i class="fa-solid fa-graduation-cap"></i></div>
+                          <span class="card-link" aria-hidden="true"><i class="fa-solid fa-up-right-from-square"></i></span>
+                        </div>
+                        <h4 class="card-title">Senior Secondary (12th)</h4>
+                        <p class="card-desc">
+                          Completed CBSE senior secondary education with a focus
+                          on science, mathematics, and analytical problem
+                          solving.
+                        </p>
+                        <div class="card-tags">
+                          <span>70.6%</span><span>CBSE</span><span>2019</span>
+                        </div>
+                      </article>
+                      <article class="portfolio-card">
+                        <div class="card-header">
+                          <div class="card-icon" aria-hidden="true"><i class="fa-solid fa-graduation-cap"></i></div>
+                          <span class="card-link" aria-hidden="true"><i class="fa-solid fa-up-right-from-square"></i></span>
+                        </div>
+                        <h4 class="card-title">Secondary (10th)</h4>
+                        <p class="card-desc">
+                          Built a strong academic foundation through CBSE
+                          coursework, with consistent performance and core
+                          subject discipline.
+                        </p>
+                        <div class="card-tags">
+                          <span>86.2%</span><span>CBSE</span><span>2017</span>
+                        </div>
+                      </article>
+                    </div>
+                  </div>
+                  <div class="card-slider-controls">
+                    <button
+                      type="button"
+                      class="card-slider-btn prev"
+                      aria-label="Previous education"
+                    >
+                      <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+                    <div class="card-slider-dots"></div>
+                    <button
+                      type="button"
+                      class="card-slider-btn next"
+                      aria-label="Next education"
+                    >
+                      <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="back">
+              <div id="b7" class="back-content certifications dark-page">
+                <h2 class="certifications-head">Certifications</h2>
+                <p class="certifications-para">Courses and Credentials</p>
+              </div>
+            </div>
+          </div>
+          <div id="p7" class="paper">
+            <div class="front">
+              <div
+                id="f8"
+                class="front-content certifications-content slider-page dark-page"
+              >
+                <h3 class="section-title">Certifications</h3>
+                <div class="card-slider" data-slider="certifications">
+                  <div class="card-slider-viewport">
+                    <div class="card-slider-track">
+                      <article class="portfolio-card">
+                        <div class="card-header">
+                          <div class="card-icon" aria-hidden="true"><i class="fa-solid fa-certificate"></i></div>
+                          <span class="card-link" aria-hidden="true"><i class="fa-solid fa-up-right-from-square"></i></span>
+                        </div>
+                        <h4 class="card-title">Web Development Fundamentals</h4>
+                        <p class="card-desc">
+                          Infosys Springboard certification covering core web
+                          development concepts and best practices.
+                        </p>
+                        <div class="card-tags">
+                          <span>Infosys</span><span>Web Dev</span>
+                        </div>
+                      </article>
+                      <article class="portfolio-card">
+                        <div class="card-header">
+                          <div class="card-icon" aria-hidden="true"><i class="fa-solid fa-certificate"></i></div>
+                          <span class="card-link" aria-hidden="true"><i class="fa-solid fa-up-right-from-square"></i></span>
+                        </div>
+                        <h4 class="card-title">Java Programming</h4>
+                        <p class="card-desc">
+                          Great Learning certification in Java programming with
+                          hands-on coding exercises.
+                        </p>
+                        <div class="card-tags">
+                          <span>Great Learning</span><span>Java</span>
+                        </div>
+                      </article>
+                      <article class="portfolio-card">
+                        <div class="card-header">
+                          <div class="card-icon" aria-hidden="true"><i class="fa-solid fa-certificate"></i></div>
+                          <span class="card-link" aria-hidden="true"><i class="fa-solid fa-up-right-from-square"></i></span>
+                        </div>
+                        <h4 class="card-title">Responsive Web Design</h4>
+                        <p class="card-desc">
+                          Coursera certification by Meta on building responsive,
+                          mobile-first web interfaces.
+                        </p>
+                        <div class="card-tags">
+                          <span>Coursera</span><span>Meta</span><span>CSS</span>
+                        </div>
+                      </article>
+                      <article class="portfolio-card">
+                        <div class="card-header">
+                          <div class="card-icon" aria-hidden="true"><i class="fa-solid fa-certificate"></i></div>
+                          <span class="card-link" aria-hidden="true"><i class="fa-solid fa-up-right-from-square"></i></span>
+                        </div>
+                        <h4 class="card-title">Problem Solving (Basic)</h4>
+                        <p class="card-desc">
+                          HackerRank certification validating algorithmic
+                          thinking and coding problem-solving skills.
+                        </p>
+                        <div class="card-tags">
+                          <span>HackerRank</span><span>DSA</span>
+                        </div>
+                      </article>
+                    </div>
+                  </div>
+                  <div class="card-slider-controls">
+                    <button
+                      type="button"
+                      class="card-slider-btn prev"
+                      aria-label="Previous certification"
+                    >
+                      <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+                    <div class="card-slider-dots"></div>
+                    <button
+                      type="button"
+                      class="card-slider-btn next"
+                      aria-label="Next certification"
+                    >
+                      <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="back">
+              <div id="b8a" class="back-content achievements dark-page">
+                <h2 class="achievements-head">Achievements</h2>
+                <p class="achievements-para">
+                  Hackathons, Events & Recognition
+                </p>
+              </div>
+            </div>
+          </div>
+          <div id="p8" class="paper">
+            <div class="front">
+              <div
+                id="f9"
+                class="front-content achievements-content slider-page dark-page"
+              >
+                <h3 class="section-title">Achievements</h3>
+                <div class="card-slider" data-slider="achievements">
+                  <div class="card-slider-viewport">
+                    <div class="card-slider-track">
+                      <article class="portfolio-card">
+                        <div class="card-header">
+                          <div class="card-icon" aria-hidden="true"><i class="fa-solid fa-trophy"></i></div>
+                          <span class="card-link" aria-hidden="true"><i class="fa-solid fa-up-right-from-square"></i></span>
+                        </div>
+                        <h4 class="card-title">Potential Founder</h4>
+                        <p class="card-desc">
+                          Selected as Potential Founder at Persist Ventures in
+                          2025 for entrepreneurial potential and technical
+                          vision.
+                        </p>
+                        <div class="card-tags">
+                          <span>Persist Ventures</span><span>2025</span>
+                        </div>
+                      </article>
+                      <article class="portfolio-card">
+                        <div class="card-header">
+                          <div class="card-icon" aria-hidden="true"><i class="fa-solid fa-trophy"></i></div>
+                          <span class="card-link" aria-hidden="true"><i class="fa-solid fa-up-right-from-square"></i></span>
+                        </div>
+                        <h4 class="card-title">Smart India Hackathon</h4>
+                        <p class="card-desc">
+                          Participated in Smart India Hackathon 2022,
+                          collaborating on innovative solutions for real-world
+                          problems.
+                        </p>
+                        <div class="card-tags">
+                          <span>SIH</span><span>2022</span><span>Hackathon</span>
+                        </div>
+                      </article>
+                      <article class="portfolio-card">
+                        <div class="card-header">
+                          <div class="card-icon" aria-hidden="true"><i class="fa-solid fa-trophy"></i></div>
+                          <span class="card-link" aria-hidden="true"><i class="fa-solid fa-up-right-from-square"></i></span>
+                        </div>
+                        <h4 class="card-title">Top Performer Intern</h4>
+                        <p class="card-desc">
+                          Recognized as Top Performer during internship at Madss
+                          Software Pvt. Ltd. for consistent delivery.
+                        </p>
+                        <div class="card-tags">
+                          <span>Madss Software</span><span>Internship</span>
+                        </div>
+                      </article>
+                      <article class="portfolio-card">
+                        <div class="card-header">
+                          <div class="card-icon" aria-hidden="true"><i class="fa-solid fa-trophy"></i></div>
+                          <span class="card-link" aria-hidden="true"><i class="fa-solid fa-up-right-from-square"></i></span>
+                        </div>
+                        <h4 class="card-title">Lead Developer</h4>
+                        <p class="card-desc">
+                          Led development of Hospital Management System,
+                          managing team coordination and backend architecture.
+                        </p>
+                        <div class="card-tags">
+                          <span>Lead Dev</span><span>Java</span><span>MySQL</span>
+                        </div>
+                      </article>
+                    </div>
+                  </div>
+                  <div class="card-slider-controls">
+                    <button
+                      type="button"
+                      class="card-slider-btn prev"
+                      aria-label="Previous achievement"
+                    >
+                      <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+                    <div class="card-slider-dots"></div>
+                    <button
+                      type="button"
+                      class="card-slider-btn next"
+                      aria-label="Next achievement"
+                    >
+                      <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="back">
+              <div id="b8b" class="back-content contact dark-page">
+                <h2 class="contact-head">Contact</h2>
+                <p class="contact-para">Let's Connect</p>
+              </div>
+            </div>
+          </div>
+          <div id="p9" class="paper">
+            <div class="front back-cover">
+              <div id="f9c" class="front-content contact-form-page dark-page">
+                <div class="contact-card">
+                  <h2 class="contact-card-title">
+                    Let's build something
+                    <span class="accent-text">extraordinary</span> together.
+                  </h2>
+                  <div class="contact-info-list">
+                    <div class="contact-info-item">
+                      <div class="contact-icon-box" aria-hidden="true"><i class="fa-solid fa-envelope"></i></div>
+                      <div class="contact-info-text">
+                        <span class="contact-label">EMAIL ME</span>
+                        <a href="mailto:nehagogle631@gmail.com"
+                          >nehagogle631@gmail.com</a
+                        >
+                      </div>
+                    </div>
+                    <div class="contact-info-item">
+                      <div class="contact-icon-box" aria-hidden="true"><i class="fa-solid fa-phone"></i></div>
+                      <div class="contact-info-text">
+                        <span class="contact-label">CALL ME</span>
+                        <a href="tel:+919285271703">+91 9285271703</a>
+                      </div>
+                    </div>
+                  </div>
+                  <form class="contact-form" id="contact-form">
+                    <input
+                      type="text"
+                      name="name"
+                      placeholder="Your Name"
+                      required
+                    />
+                    <input
+                      type="email"
+                      name="email"
+                      placeholder="Your Email"
+                      required
+                    />
+                    <textarea
+                      name="message"
+                      rows="3"
+                      placeholder="Your Message"
+                      required
+                    ></textarea>
+                    <button type="submit" class="contact-submit">
+                      Send Message
+                    </button>
+                  </form>
+                </div>
+              </div>
+            </div>
+            <div class="back back-cover">
+              <div id="b9c" class="back-content thank-you-content dark-page">
+                <div class="thank-you-glow" aria-hidden="true"></div>
+                <div class="thank-you-icon" aria-hidden="true">✦</div>
+                <h1 id="thank-you-text">Thank You!</h1>
+                <p class="thank-subtitle">for exploring my portfolio</p>
+                <div class="thank-divider" aria-hidden="true"></div>
+                <p class="thank-para">
+                  I appreciate your time and interest. Looking forward to
+                  connecting, collaborating, and building something
+                  extraordinary together.
+                </p>
+                <div class="thank-actions">
+                  <a href="mailto:nehagogle631@gmail.com" class="thank-btn"
+                    >Say Hello</a
+                  >
+                  <a
+                    href="https://www.linkedin.com/in/neha-gogle-924491196/"
+                    target="_blank"
+                    class="thank-btn thank-btn-outline"
+                    >Connect on LinkedIn</a
+                  >
+                </div>
+                <p class="thank-sign">— Neha Gogle</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Next Button -->
+        <div class="book-controls">
+          <button id="prev-btn"><</button>
+          <button id="next-btn">></button>
+        </div>
+      </div>
+    </div>
+    <script src="main.js"></script>
+  </body>
+</html>
