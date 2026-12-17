@@ -438,7 +438,7 @@ if (contactForm) {
 
     contactForm.addEventListener('submit', async (e) => {
         e.preventDefault();
-        if (submit.disabled || contactForm.elements._honey.value) return;
+        if (submit.disabled || contactForm.elements.sf_extra.value) return;
 
         const data = new FormData(contactForm);
         for (const field of fields) {
@@ -456,17 +456,17 @@ if (contactForm) {
         fields.forEach(field => field.readOnly = true);
         status.textContent = '';
         const controller = new AbortController();
-        const timeout = setTimeout(() => controller.abort(), 60000);
+        const timeout = setTimeout(() => controller.abort(), 25000);
         try {
             const response = await fetch(contactForm.action, {
                 method: 'POST',
-                headers: { Accept: 'application/json' },
-                body: data,
+                headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+                body: JSON.stringify(Object.fromEntries(data)),
                 redirect: 'error',
                 signal: controller.signal
             });
             const result = await response.json();
-            if (!response.ok || (result.success !== true && result.success !== 'true')) {
+            if (!response.ok || result.status !== 'success') {
                 throw new Error('Submission was not confirmed');
             }
             contactForm.reset();
@@ -474,7 +474,7 @@ if (contactForm) {
             status.textContent = 'Message sent! Thanks for getting in touch.';
         } catch {
             status.dataset.state = 'error';
-            status.textContent = 'Couldn’t confirm delivery. Try again or use the email above.';
+            status.textContent = 'Delivery unconfirmed. Please try again.';
         } finally {
             clearTimeout(timeout);
             fields.forEach(field => field.readOnly = false);
