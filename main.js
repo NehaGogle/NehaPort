@@ -72,10 +72,7 @@ function updateTimelineHighlight(paperNum, side) {
 
     let item = document.querySelector(`.timeline li[data-target="p${paperNum}-${side}"]`);
     if (!item && side === "front" && paperNum > 1) {
-        item = document.querySelector(`.timeline li[data-target="p${paperNum}-back"]`);
-    }
-    if (!item && side === "back" && paperNum > 1) {
-        item = document.querySelector(`.timeline li[data-target="p${paperNum}-back"]`);
+        item = document.querySelector(`.timeline li[data-target="p${paperNum - 1}-back"]`);
     }
     if (item) item.classList.add("active");
 }
@@ -109,7 +106,6 @@ function showMobilePage(index) {
     updateTimelineHighlight(paperNum, side);
     updateMobileButtons();
     updateZIndices();
-    setTimeout(refreshAllSliders, 350);
 }
 
 function enterMobileMode() {
@@ -255,7 +251,6 @@ function goNextPage() {
         updateZIndices();
         showThankYouIfLastPage();
         applyBookTransform();
-        setTimeout(refreshAllSliders, 550);
     }
 }
 
@@ -288,7 +283,6 @@ function goPrevPage() {
         if (currentLocation === numOfPapers) openBook();
         updateZIndices();
         applyBookTransform();
-        setTimeout(refreshAllSliders, 550);
     }
 }
 
@@ -365,14 +359,11 @@ function typeWriterRole() {
     setTimeout(typeWriterRole, 400);
 }
 
-const sliderInstances = [];
-
 function initCardSliders() {
     document.querySelectorAll('.card-slider').forEach(slider => {
         if (slider.dataset.initialized === 'true') return;
 
         const track = slider.querySelector('.card-slider-track');
-        const viewport = slider.querySelector('.card-slider-viewport');
         const cards = slider.querySelectorAll('.portfolio-card');
         const prevBtn = slider.querySelector('.card-slider-btn.prev');
         const nextBtn = slider.querySelector('.card-slider-btn.next');
@@ -380,11 +371,13 @@ function initCardSliders() {
         let current = 0;
 
         dotsContainer.innerHTML = '';
-        cards.forEach((_, i) => {
+        cards.forEach((card, i) => {
             const dot = document.createElement('button');
             dot.type = 'button';
             dot.className = 'card-slider-dot' + (i === 0 ? ' active' : '');
-            dot.setAttribute('aria-label', `Go to slide ${i + 1}`);
+            const title = card.querySelector('.card-title').textContent.trim();
+            dot.setAttribute('aria-label', `Show ${title} (${i + 1} of ${cards.length})`);
+            dot.title = title;
             dot.addEventListener('click', (e) => {
                 e.stopPropagation();
                 goTo(i);
@@ -396,23 +389,15 @@ function initCardSliders() {
 
         function goTo(index) {
             current = Math.max(0, Math.min(index, cards.length - 1));
-            const slideWidth = viewport.getBoundingClientRect().width || viewport.offsetWidth;
-            if (slideWidth <= 0) return;
-
-            cards.forEach(card => {
-                card.style.flex = `0 0 ${slideWidth}px`;
-                card.style.width = `${slideWidth}px`;
-                card.style.minWidth = `${slideWidth}px`;
+            // Each card is one track width, even when the book resizes or flips.
+            track.style.transform = `translateX(-${current * 100}%)`;
+            cards.forEach((card, i) => {
+                card.inert = i !== current;
+                dots[i].classList.toggle('active', i === current);
+                dots[i].setAttribute('aria-current', String(i === current));
             });
-
-            track.style.transform = `translateX(-${current * slideWidth}px)`;
-            dots.forEach((d, i) => d.classList.toggle('active', i === current));
             prevBtn.disabled = current === 0;
             nextBtn.disabled = current === cards.length - 1;
-        }
-
-        function refresh() {
-            requestAnimationFrame(() => goTo(current));
         }
 
         prevBtn.addEventListener('click', (e) => {
@@ -427,47 +412,87 @@ function initCardSliders() {
             goTo(current + 1);
         });
 
-        if (typeof ResizeObserver !== 'undefined') {
-            const observer = new ResizeObserver(() => refresh());
-            observer.observe(viewport);
-        }
-
         slider.dataset.initialized = 'true';
-        sliderInstances.push({ slider, refresh, goTo });
         goTo(0);
     });
 }
 
-function refreshAllSliders() {
-    sliderInstances.forEach(({ refresh }) => refresh());
-}
-
 const viewWorkBtn = document.getElementById('view-work-btn');
 if (viewWorkBtn) {
-    viewWorkBtn.addEventListener('click', goNextPage);
+    viewWorkBtn.addEventListener('click', () => {
+        document.querySelector('.timeline [data-target="p2-back"]').click();
+    });
 }
 
 const contactForm = document.getElementById('contact-form');
 if (contactForm) {
-    contactForm.addEventListener('submit', (e) => {
+    const submit = contactForm.querySelector('.contact-submit');
+    const status = contactForm.querySelector('.contact-status');
+    const fields = contactForm.querySelectorAll('[required]');
+    submit.disabled = false;
+
+    contactForm.addEventListener('input', (event) => {
+        event.target.setCustomValidity('');
+        status.textContent = '';
+    });
+
+    contactForm.addEventListener('submit', async (e) => {
         e.preventDefault();
-        const formData = new FormData(contactForm);
-        const name = formData.get('name');
-        const email = formData.get('email');
-        const message = formData.get('message');
-        const subject = encodeURIComponent(`Portfolio Contact from ${name}`);
-        const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
-        window.location.href = `mailto:nehagogle631@gmail.com?subject=${subject}&body=${body}`;
+        if (submit.disabled || contactForm.elements._honey.value) return;
+
+        const data = new FormData(contactForm);
+        for (const field of fields) {
+            const value = field.value.trim();
+            if (!value) {
+                field.setCustomValidity('Please fill in this field.');
+                field.reportValidity();
+                return;
+            }
+            data.set(field.name, value);
+        }
+
+        submit.disabled = true;
+        submit.textContent = 'Sending…';
+        fields.forEach(field => field.readOnly = true);
+        status.textContent = '';
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 60000);
+        try {
+            const response = await fetch(contactForm.action, {
+                method: 'POST',
+                headers: { Accept: 'application/json' },
+                body: data,
+                redirect: 'error',
+                signal: controller.signal
+            });
+            const result = await response.json();
+            if (!response.ok || (result.success !== true && result.success !== 'true')) {
+                throw new Error('Submission was not confirmed');
+            }
+            contactForm.reset();
+            status.dataset.state = 'success';
+            status.textContent = 'Message sent! Thanks for getting in touch.';
+        } catch {
+            status.dataset.state = 'error';
+            status.textContent = 'Couldn’t confirm delivery. Try again or use the email above.';
+        } finally {
+            clearTimeout(timeout);
+            fields.forEach(field => field.readOnly = false);
+            submit.disabled = false;
+            submit.textContent = 'Send Message';
+            const contactPage = contactForm.closest('.contact-form-page');
+            contactPage.scrollTop = contactPage.scrollHeight;
+        }
     });
 }
 
 typeWriterWelcome();
 initCardSliders();
-window.addEventListener('load', refreshAllSliders);
 
 document.querySelectorAll('.timeline li').forEach(item => {
     item.addEventListener('click', () => {
-        const target = item.getAttribute('data-target');
+        const target = isMobile() && item.dataset.mobileTarget
+            ? item.dataset.mobileTarget : item.dataset.target;
         const [paperId, side] = target.split('-');
         const paperNum = parseInt(paperId.replace('p', ''));
 
@@ -514,7 +539,6 @@ document.querySelectorAll('.timeline li').forEach(item => {
 
         updateZIndices();
         applyBookTransform();
-        setTimeout(refreshAllSliders, 550);
 
         document.querySelectorAll('.timeline li').forEach(li => li.classList.remove('active'));
         item.classList.add('active');
@@ -539,7 +563,6 @@ function handleResize() {
     }
 
     wasMobile = nowMobile;
-    setTimeout(refreshAllSliders, 300);
 }
 
 mobileQuery.addEventListener('change', handleResize);

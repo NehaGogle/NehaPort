@@ -19,7 +19,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="style.css?v=2" />
   </head>
   <body>
     <button
@@ -55,13 +55,13 @@
         <ul>
           <li data-target="p1-front">Welcome</li>
           <li data-target="p1-back">About Me</li>
-          <li data-target="p2-back">Projects</li>
+          <li data-target="p2-back" data-mobile-target="p3-front">Projects</li>
           <li data-target="p3-back">Skills</li>
           <li data-target="p4-back">Internships</li>
           <li data-target="p5-back">Education</li>
           <li data-target="p6-back">Certifications</li>
           <li data-target="p7-back">Achievements</li>
-          <li data-target="p8-back">Contact</li>
+          <li data-target="p8-back" data-mobile-target="p9-front">Contact</li>
         </ul>
       </div>
       <div class="whole">
@@ -150,9 +150,9 @@
                   I’m a dedicated Full-Stack Developer with hands-on experience
                   in Java, React, Node.js, MySQL, and web technologies.
                   <br /><br />
-                  I love turning ideas into reality through elegant code, and
-                  have built real-world projects like Hospital & Hotel
-                  Management Systems. <br /><br />
+                  I’m building Longitapp, a studio for creating client websites.
+                  I’ve also built a multilingual YouTube summarizer and a tool
+                  that flags risky AI prompts. <br /><br />
                   I'm a fast learner, problem solver, and tech enthusiast with a
                   strong passion for creating clean and user-friendly
                   applications.
@@ -162,7 +162,7 @@
             <div class="back">
               <div id="b2" class="back-content project dark-page">
                 <h2 class="project-head">Projects</h2>
-                <p class="project-para">Real-world solutions I’ve built</p>
+                <p class="project-para">Web apps, AI tools and coding practice</p>
               </div>
             </div>
           </div>
@@ -176,112 +176,221 @@
                 <h3 class="section-title">Highlighted Projects</h3>
                 <div class="card-slider" data-slider="projects">
                   <div class="card-slider-viewport">
-                    <div class="card-slider-track">
+                    <div class="card-slider-track" aria-live="polite">
                       <article class="portfolio-card">
                         <div class="card-header">
-                          <div class="card-icon" aria-hidden="true"><i class="fa-solid fa-folder"></i></div>
-                          <a
-                            href="https://github.com/NehaGogle"
-                            target="_blank"
-                            class="card-link-btn"
-                            >Live <i class="fa-solid fa-up-right-from-square" style="font-size: 0.65rem; margin-left: 2px;"></i></a
-                          >
+                          <div class="card-icon" aria-hidden="true"><i class="fa-solid fa-layer-group"></i></div>
+                          <a class="card-link-btn" href="https://github.com/NehaGogle/longitapp"
+                            target="_blank" rel="noopener noreferrer" aria-label="Longitapp Website Studio on GitHub">
+                            <i class="fa-brands fa-github" aria-hidden="true"></i> GitHub
+                          </a>
                         </div>
-                        <h4 class="card-title">Hospital Management System</h4>
+                        <h4 class="card-title">Longitapp Website Studio</h4>
                         <p class="card-desc">
-                          Full-stack healthcare workflow app with patient
-                          records, appointments, admin modules, and database
-                          operations handled through Java and MySQL.
+                          I’m building a studio where clients can customize a
+                          site and preview it before publishing. The demos
+                          include dashboards for tasks like booking appointments
+                          and managing orders.
                         </p>
                         <div class="card-tags">
-                          <span>Java</span><span>MySQL</span><span>JSP</span
-                          ><span>Servlet</span>
+                          <span>React</span><span>JavaScript</span><span>Vite</span><span>In progress</span>
                         </div>
                       </article>
                       <article class="portfolio-card">
                         <div class="card-header">
-                          <div class="card-icon" aria-hidden="true"><i class="fa-solid fa-folder"></i></div>
-                          <a
-                            href="https://github.com/NehaGogle"
-                            target="_blank"
-                            class="card-link-btn"
-                            >Live <i class="fa-solid fa-up-right-from-square" style="font-size: 0.65rem; margin-left: 2px;"></i></a
-                          >
+                          <div class="card-icon" aria-hidden="true"><i class="fa-solid fa-shield-halved"></i></div>
+                          <a class="card-link-btn" href="https://github.com/NehaGogle/llm-jailbreak-detector"
+                            target="_blank" rel="noopener noreferrer" aria-label="LLM Jailbreak Detector on GitHub">
+                            <i class="fa-brands fa-github" aria-hidden="true"></i> GitHub
+                          </a>
                         </div>
-                        <h4 class="card-title">Hotel Management System</h4>
+                        <h4 class="card-title">LLM Jailbreak Detector</h4>
                         <p class="card-desc">
-                          Booking and billing platform for room availability,
-                          guest records, and daily hotel operations with a
-                          practical Java-based backend.
+                          I combined rule checks with a language model to flag
+                          prompt injection and jailbreak attempts. A risk gauge
+                          shows the result, and users can export their test
+                          history as a CSV.
                         </p>
                         <div class="card-tags">
-                          <span>Java</span><span>JDBC</span><span>HTML/CSS</span
-                          ><span>SQL</span>
+                          <span>Python</span><span>Streamlit</span><span>Groq</span><span>Pydantic</span>
                         </div>
                       </article>
                       <article class="portfolio-card">
                         <div class="card-header">
-                          <div class="card-icon" aria-hidden="true"><i class="fa-solid fa-folder"></i></div>
-                          <a
-                            href="https://github.com/NehaGogle"
-                            target="_blank"
-                            class="card-link-btn"
-                            >Live <i class="fa-solid fa-up-right-from-square" style="font-size: 0.65rem; margin-left: 2px;"></i></a
-                          >
+                          <div class="card-icon" aria-hidden="true"><i class="fa-solid fa-circle-play"></i></div>
+                          <a class="card-link-btn" href="https://github.com/NehaGogle/YT-VIdeo-SUmmeriser"
+                            target="_blank" rel="noopener noreferrer" aria-label="YouTube Video Summarizer on GitHub">
+                            <i class="fa-brands fa-github" aria-hidden="true"></i> GitHub
+                          </a>
                         </div>
-                        <h4 class="card-title">Online Service Portal</h4>
+                        <h4 class="card-title">YouTube Video Summarizer</h4>
                         <p class="card-desc">
-                          Service-request portal where users can submit home
-                          service needs, track updates, and interact through a
-                          clean PHP and JavaScript workflow.
+                          Paste a YouTube link and choose a short or detailed
+                          summary in English, Hindi or Hinglish. The full
+                          transcript is available alongside the summary for
+                          checking the original wording.
                         </p>
                         <div class="card-tags">
-                          <span>PHP</span><span>JavaScript</span
-                          ><span>MySQL</span>
+                          <span>Python</span><span>LangChain</span><span>Streamlit</span><span>Groq</span>
                         </div>
                       </article>
                       <article class="portfolio-card">
                         <div class="card-header">
-                          <div class="card-icon" aria-hidden="true"><i class="fa-solid fa-folder"></i></div>
-                          <a
-                            href="https://github.com/NehaGogle"
-                            target="_blank"
-                            class="card-link-btn"
-                            >Live <i class="fa-solid fa-up-right-from-square" style="font-size: 0.65rem; margin-left: 2px;"></i></a
-                          >
+                          <div class="card-icon" aria-hidden="true"><i class="fa-solid fa-comments"></i></div>
+                          <a class="card-link-btn" href="https://github.com/NehaGogle/customer-chat-support"
+                            target="_blank" rel="noopener noreferrer" aria-label="AI Customer Support Bot on GitHub">
+                            <i class="fa-brands fa-github" aria-hidden="true"></i> GitHub
+                          </a>
                         </div>
-                        <h4 class="card-title">School Automation System</h4>
+                        <h4 class="card-title">AI Customer Support Bot</h4>
                         <p class="card-desc">
-                          Admin-focused school system for student records,
-                          attendance, result handling, and routine academic
-                          management tasks.
+                          A support team can upload its FAQs and policies as
+                          PDFs. The chatbot searches those documents for answers
+                          and remembers earlier questions in the conversation.
                         </p>
                         <div class="card-tags">
-                          <span>Java</span><span>SQL</span><span>JSP</span
-                          ><span>Ajax</span>
+                          <span>Python</span><span>LangChain</span><span>FAISS</span><span>Gemini</span>
                         </div>
                       </article>
-                      <!-- UPDATE: Insert this Card inside your existing Project Slider Track -->
-                      <article class="portfolio-card premium-card">
+                      <article class="portfolio-card">
                         <div class="card-header">
-                          <div class="card-icon" aria-hidden="true"><i class="fa-solid fa-bolt"></i></div>
-                          <!-- Live link placeholder mapping to your repository -->
-                          <a
-                            href="https://github.com/NehaGogle"
-                            target="_blank"
-                            class="card-link-btn"
-                            >Live <i class="fa-solid fa-up-right-from-square" style="font-size: 0.65rem; margin-left: 2px;"></i></a
-                          >
+                          <div class="card-icon" aria-hidden="true"><i class="fa-solid fa-file-lines"></i></div>
+                          <a class="card-link-btn" href="https://github.com/NehaGogle/resume-analyzer"
+                            target="_blank" rel="noopener noreferrer" aria-label="AI Resume Analyzer on GitHub">
+                            <i class="fa-brands fa-github" aria-hidden="true"></i> GitHub
+                          </a>
                         </div>
-                        <h4 class="card-title">SenRoq Trading Automation</h4>
+                        <h4 class="card-title">AI Resume Analyzer</h4>
                         <p class="card-desc">
-                          Automation-focused trading engine with strategy
-                          workflows, database pipelines, and analytical hooks
-                          for structured market research.
+                          Compare a résumé with a job description to see which
+                          skills match and which are missing. The app suggests
+                          specific edits and drafts a cover letter for the role.
                         </p>
                         <div class="card-tags">
-                          <span>Python</span><span>PostgreSQL</span
-                          ><span>Pine Script</span><span>Automation</span>
+                          <span>Python</span><span>PyPDF</span><span>LangChain</span><span>Groq</span>
+                        </div>
+                      </article>
+                      <article class="portfolio-card">
+                        <div class="card-header">
+                          <div class="card-icon" aria-hidden="true"><i class="fa-solid fa-graduation-cap"></i></div>
+                          <a class="card-link-btn" href="https://github.com/NehaGogle/student-management-system"
+                            target="_blank" rel="noopener noreferrer" aria-label="Student Management System on GitHub">
+                            <i class="fa-brands fa-github" aria-hidden="true"></i> GitHub
+                          </a>
+                        </div>
+                        <h4 class="card-title">Student Management System</h4>
+                        <p class="card-desc">
+                          I built a web app for adding, finding and updating
+                          student records. A Spring Boot REST API connects the
+                          interface to MySQL and handles changes to each record.
+                        </p>
+                        <div class="card-tags">
+                          <span>Java</span><span>Spring Boot</span><span>MySQL</span><span>REST</span>
+                        </div>
+                      </article>
+                      <article class="portfolio-card">
+                        <div class="card-header">
+                          <div class="card-icon" aria-hidden="true"><i class="fa-solid fa-utensils"></i></div>
+                          <a class="project-demo" href="https://nehagogle.github.io/landing_page/"
+                            target="_blank" rel="noopener noreferrer" aria-label="Live demo of Food Corner">
+                            Live <i class="fa-solid fa-up-right-from-square" aria-hidden="true"></i>
+                          </a>
+                          <a class="card-link-btn" href="https://github.com/NehaGogle/landing_page"
+                            target="_blank" rel="noopener noreferrer" aria-label="Food Corner on GitHub">
+                            <i class="fa-brands fa-github" aria-hidden="true"></i> GitHub
+                          </a>
+                        </div>
+                        <h4 class="card-title">Food Corner</h4>
+                        <p class="card-desc">
+                          I designed a food landing page with a custom cursor and
+                          scroll animations. As visitors move down the page, the
+                          navigation changes and food categories appear in
+                          sequence.
+                        </p>
+                        <div class="card-tags">
+                          <span>HTML</span><span>CSS</span><span>JavaScript</span><span>GSAP</span>
+                        </div>
+                      </article>
+                      <article class="portfolio-card">
+                        <div class="card-header">
+                          <div class="card-icon" aria-hidden="true"><i class="fa-solid fa-code"></i></div>
+                          <a class="card-link-btn" href="https://github.com/NehaGogle/Leetcode_problems"
+                            target="_blank" rel="noopener noreferrer" aria-label="LeetCode Solutions in Java on GitHub">
+                            <i class="fa-brands fa-github" aria-hidden="true"></i> GitHub
+                          </a>
+                        </div>
+                        <h4 class="card-title">LeetCode Solutions in Java</h4>
+                        <p class="card-desc">
+                          My Java practice log includes Two Sum, linked list
+                          addition and a sliding window solution for finding the
+                          longest substring without repeats. I explain the
+                          approach and time cost for each.
+                        </p>
+                        <div class="card-tags">
+                          <span>Java</span><span>Arrays</span><span>Linked lists</span><span>HashMap</span>
+                        </div>
+                      </article>
+                      <article class="portfolio-card">
+                        <div class="card-header">
+                          <div class="card-icon" aria-hidden="true"><i class="fa-solid fa-stopwatch"></i></div>
+                          <a class="card-link-btn" href="https://github.com/NehaGogle/svelte-counter-app"
+                            target="_blank" rel="noopener noreferrer" aria-label="Svelte Counter on GitHub">
+                            <i class="fa-brands fa-github" aria-hidden="true"></i> GitHub
+                          </a>
+                        </div>
+                        <h4 class="card-title">Svelte Counter</h4>
+                        <p class="card-desc">
+                          Switch between counting by hand and a timer that adds
+                          one every second. I used Svelte to handle start, stop
+                          and reset controls, a visibility toggle and dark mode.
+                        </p>
+                        <div class="card-tags">
+                          <span>Svelte</span><span>JavaScript</span><span>CSS</span>
+                        </div>
+                      </article>
+                      <article class="portfolio-card">
+                        <div class="card-header">
+                          <div class="card-icon" aria-hidden="true"><i class="fa-solid fa-address-book"></i></div>
+                          <a class="project-demo" href="https://nehagogle.github.io/list-app/"
+                            target="_blank" rel="noopener noreferrer" aria-label="Live demo of Contact List">
+                            Live <i class="fa-solid fa-up-right-from-square" aria-hidden="true"></i>
+                          </a>
+                          <a class="card-link-btn" href="https://github.com/NehaGogle/list-app"
+                            target="_blank" rel="noopener noreferrer" aria-label="Contact List on GitHub">
+                            <i class="fa-brands fa-github" aria-hidden="true"></i> GitHub
+                          </a>
+                        </div>
+                        <h4 class="card-title">Contact List</h4>
+                        <p class="card-desc">
+                          Add a name and mobile number, edit an entry or remove
+                          it from the table. The form moves focus back to the
+                          name field so it’s easy to enter the next contact.
+                        </p>
+                        <div class="card-tags">
+                          <span>jQuery</span><span>JavaScript</span><span>CSS</span>
+                        </div>
+                      </article>
+                      <article class="portfolio-card">
+                        <div class="card-header">
+                          <div class="card-icon" aria-hidden="true"><i class="fa-solid fa-users"></i></div>
+                          <a class="project-demo" href="https://nehagogle.github.io/task-web-dev/"
+                            target="_blank" rel="noopener noreferrer" aria-label="Live demo of VeriTech Team Page">
+                            Live <i class="fa-solid fa-up-right-from-square" aria-hidden="true"></i>
+                          </a>
+                          <a class="card-link-btn" href="https://github.com/NehaGogle/task-web-dev"
+                            target="_blank" rel="noopener noreferrer" aria-label="VeriTech Team Page on GitHub">
+                            <i class="fa-brands fa-github" aria-hidden="true"></i> GitHub
+                          </a>
+                        </div>
+                        <h4 class="card-title">VeriTech Team Page</h4>
+                        <p class="card-desc">
+                          For a web development internship, I built a company
+                          introduction page with a team section. I used HTML and
+                          CSS to arrange profile photos, names and roles in a
+                          shared layout.
+                        </p>
+                        <div class="card-tags">
+                          <span>HTML</span><span>CSS</span>
                         </div>
                       </article>
                     </div>
@@ -783,20 +892,6 @@
                           <span>Madss Software</span><span>Internship</span>
                         </div>
                       </article>
-                      <article class="portfolio-card">
-                        <div class="card-header">
-                          <div class="card-icon" aria-hidden="true"><i class="fa-solid fa-trophy"></i></div>
-                          <span class="card-link" aria-hidden="true"><i class="fa-solid fa-up-right-from-square"></i></span>
-                        </div>
-                        <h4 class="card-title">Lead Developer</h4>
-                        <p class="card-desc">
-                          Led development of Hospital Management System,
-                          managing team coordination and backend architecture.
-                        </p>
-                        <div class="card-tags">
-                          <span>Lead Dev</span><span>Java</span><span>MySQL</span>
-                        </div>
-                      </article>
                     </div>
                   </div>
                   <div class="card-slider-controls">
@@ -852,28 +947,42 @@
                       </div>
                     </div>
                   </div>
-                  <form class="contact-form" id="contact-form">
+                  <form class="contact-form" id="contact-form" method="post"
+                    action="https://formsubmit.co/ajax/nehagogle631@gmail.com">
+                    <input type="hidden" name="_subject" value="New message from Neha’s portfolio" />
+                    <input type="hidden" name="_url" value="https://nehagogle.github.io/NehaPort/" />
+                    <input type="hidden" name="_captcha" value="false" />
+                    <input type="text" name="_honey" hidden tabindex="-1" autocomplete="off" />
                     <input
                       type="text"
                       name="name"
+                      autocomplete="name"
+                      aria-label="Your name"
+                      maxlength="100"
                       placeholder="Your Name"
                       required
                     />
                     <input
                       type="email"
                       name="email"
+                      autocomplete="email"
+                      aria-label="Your email"
+                      maxlength="254"
                       placeholder="Your Email"
                       required
                     />
                     <textarea
                       name="message"
                       rows="3"
+                      aria-label="Your message"
+                      maxlength="5000"
                       placeholder="Your Message"
                       required
                     ></textarea>
-                    <button type="submit" class="contact-submit">
+                    <button type="submit" class="contact-submit" disabled>
                       Send Message
                     </button>
+                    <div class="contact-status" role="status" aria-atomic="true"></div>
                   </form>
                 </div>
               </div>
@@ -913,6 +1022,6 @@
         </div>
       </div>
     </div>
-    <script src="main.js"></script>
+    <script src="main.js?v=2"></script>
   </body>
 </html>
